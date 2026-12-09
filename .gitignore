@@ -1,0 +1,25 @@
+# Python / notebook generated runtime state
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+/.claude
+
+# Local course materials and review working files
+assignment-instructions.md
+project-requirements.md
+review/
+
+# Operating-system metadata and local secrets
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+
+# Reproducible build previews; keep final PDF, PPTX, PNG and metrics
+slides/rendered/
+paper/rendered/

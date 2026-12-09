@@ -1,0 +1,33 @@
+{
+  "core_sha256": "2876e08c34860d4b2aec04d24123d54490d432d6f878d211b70b78613fe7dec1",
+  "environment": {
+    "ipykernel": "7.4.0",
+    "ipython": "9.19.1",
+    "machine": "arm64",
+    "matplotlib": "3.11.2",
+    "nbclient": "0.11.0",
+    "nbformat": "5.11.1",
+    "numpy": "2.4.6",
+    "platform": "Darwin",
+    "python": "3.11.15",
+    "scikit_learn": "1.9.1"
+  },
+  "execution": {
+    "blas_threads": 1,
+    "code_cells": 17,
+    "fresh_process": true,
+    "mode": "nbclient fresh kernel",
+    "notebook_code_sha256": "ad3c7e6d574d4ba5f101ebefcb36f2a0c298ccb15d51a8d2651c8d006f9e3820",
+    "runner_seconds": 54.203423582948744,
+    "transport": "tcp"
+  },
+  "result_sha256": {
+    "metrics.json": "f7c7df1246ad462ca8442ca3e7ef9a11e65c88f7780d2b109c2a1323f84740f3",
+    "plot_data.json": "c3464e9b73a5de32811a60a3ee40267ca01f4dfe872ffdb7ceda824beddd73b5",
+    "run_data.npz": "35861fdbc8329ba80928e3f99660cf5d73cc98b1122bb858ba0bc747308e1b8d"
+  },
+  "started_utc": "2026-12-09T20:02:59.703263+00:00",
+  "timings": {
+    "total_notebook_seconds": 51.49644400016405
+  }
+}

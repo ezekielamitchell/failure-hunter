@@ -1,0 +1,1846 @@
+{
+  "accounting": {
+    "additional_grid_simulator_evaluations": 40000,
+    "live_demo_simulator_evaluations": 2001,
+    "main_comparison_simulator_evaluations": 15000,
+    "main_comparison_surrogate_evaluations": 30000,
+    "model_queries_outside_search": {
+      "test_reporting_rows": 8000,
+      "validation_candidate_rows": 52000,
+      "worst_and_live_demo_rows": 2
+    },
+    "note": "Scenario counts, not Python batch-call counts; offline costs excluded only from the stated online comparison.",
+    "offline_dataset_simulator_evaluations": 20000,
+    "offline_fits": {
+      "logistic_regression": 1,
+      "mlp_candidates": 12,
+      "mlp_internal_validation_fraction": 0.1,
+      "training_partition_rows": 12000
+    },
+    "phases": {
+      "ga_grid_additional": {
+        "batch_calls": 1100,
+        "scenario_evaluations": 40000
+      },
+      "live_scenario_demo": {
+        "batch_calls": 1,
+        "scenario_evaluations": 1
+      },
+      "live_search_demo": {
+        "batch_calls": 21,
+        "scenario_evaluations": 2000
+      },
+      "main_ga_model": {
+        "batch_calls": 5,
+        "scenario_evaluations": 5000
+      },
+      "main_ga_sim": {
+        "batch_calls": 100,
+        "scenario_evaluations": 5000
+      },
+      "main_random": {
+        "batch_calls": 5,
+        "scenario_evaluations": 5000
+      },
+      "offline_dataset": {
+        "batch_calls": 1,
+        "scenario_evaluations": 20000
+      },
+      "visualization": {
+        "batch_calls": 3,
+        "scenario_evaluations": 3
+      }
+    },
+    "reused_grid_baseline_runs": 5,
+    "total_simulator_evaluations": 77004,
+    "visualization_simulator_evaluations": 3
+  },
+  "config": {
+    "diversity": {
+      "base_widths": [
+        10.0,
+        0.05,
+        10.0,
+        5.0
+      ],
+      "bin_function": "floor(outcome / width)",
+      "flags_in_bin_key": true,
+      "outcomes": [
+        "max_xte",
+        "reserve",
+        "time",
+        "hold_time"
+      ],
+      "scales": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "spread_definition": "mean across runs of mean normalized parameter std within each run",
+      "std_ddof": 0
+    },
+    "ga": {
+      "baseline_mutation_probability": 0.009259259259259259,
+      "baseline_mutation_scale": 1.0,
+      "bits_per_individual": 108,
+      "bits_per_parameter": 12,
+      "budget": 1000,
+      "crossover_points": 2,
+      "crossover_probability": 0.9,
+      "decoded_upper_bound_exclusive": true,
+      "direct_generations": 20,
+      "direct_population": 50,
+      "elitism": false,
+      "grid": [
+        [
+          20,
+          50
+        ],
+        [
+          50,
+          20
+        ],
+        [
+          100,
+          10
+        ]
+      ],
+      "mutation_scales": [
+        0.5,
+        1.0,
+        3.0
+      ],
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "surrogate_generations": 60,
+      "surrogate_population": 100,
+      "tournament_size": 3
+    },
+    "model": {
+      "activation": "relu",
+      "alphas": [
+        0.0001,
+        0.01
+      ],
+      "decision_threshold": 0.5,
+      "early_stopping": true,
+      "early_stopping_metric": "accuracy",
+      "hidden_layers": [
+        [
+          32
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          128,
+          64,
+          32
+        ]
+      ],
+      "learning_rates": [
+        0.001,
+        0.01
+      ],
+      "logistic_max_iter": 1000,
+      "max_iter": 300,
+      "n_iter_no_change": 15,
+      "scaler_fit": "training partition only",
+      "seed": 42,
+      "selection_metric": "validation average_precision",
+      "solver": "adam",
+      "validation_fraction": 0.1
+    },
+    "parameters": [
+      {
+        "high": 8.0,
+        "low": 0.0,
+        "name": "wind_speed"
+      },
+      {
+        "high": 360.0,
+        "low": 0.0,
+        "name": "wind_dir"
+      },
+      {
+        "high": 4.0,
+        "low": 0.0,
+        "name": "gust_amp"
+      },
+      {
+        "high": 6.0,
+        "low": 0.0,
+        "name": "gps_noise"
+      },
+      {
+        "high": 12.0,
+        "low": -12.0,
+        "name": "compass_bias"
+      },
+      {
+        "high": 150.0,
+        "low": 0.0,
+        "name": "dropout_start"
+      },
+      {
+        "high": 60.0,
+        "low": 0.0,
+        "name": "dropout_duration"
+      },
+      {
+        "high": 1.0,
+        "low": 0.0,
+        "name": "payload"
+      },
+      {
+        "high": 1.0,
+        "low": 0.85,
+        "name": "battery_health"
+      }
+    ],
+    "seed": 42,
+    "simulator": {
+      "airspeed": 12.0,
+      "approval_leg": 2,
+      "approval_policy": "latched hold while link down; immediate approval on reconnection",
+      "dt": 0.5,
+      "endurance": 300.0,
+      "estimate_current_weight": 0.2,
+      "geofence": 50.0,
+      "geofence_definition": "distance to nearest finite segment of whole planned route",
+      "gust_period": 17.0,
+      "horizon": 300.0,
+      "lookahead": 40.0,
+      "noise_policy": "one fixed sequence shared by all scenarios",
+      "noise_seed": 0,
+      "payload_power_coefficient": 0.3,
+      "reserve": 0.15,
+      "route": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          400.0,
+          0.0
+        ],
+        [
+          400.0,
+          300.0
+        ],
+        [
+          0.0,
+          300.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "time_limit": 230.0,
+      "waypoint_arrival_tolerance": 10.0
+    },
+    "split": {
+      "seed": 42,
+      "stratified": true,
+      "test": 0.2,
+      "train": 0.6,
+      "valid": 0.2
+    }
+  },
+  "dataset": {
+    "by_dominant_requirement": {
+      "energy": 492,
+      "geofence": 487,
+      "time": 2
+    },
+    "by_requirement": {
+      "energy": 558,
+      "geofence": 529,
+      "time": 20
+    },
+    "failure_rate": 0.04905,
+    "failures": 981,
+    "features": [
+      "wind_speed",
+      "wind_dir_sin",
+      "wind_dir_cos",
+      "gust_amp",
+      "gps_noise",
+      "compass_bias",
+      "dropout_start",
+      "dropout_duration",
+      "payload",
+      "battery_health"
+    ],
+    "multi_requirement_failures": 123,
+    "scenarios": 20000,
+    "split_failures": {
+      "test": 196,
+      "train": 589,
+      "valid": 196
+    },
+    "test": 4000,
+    "train": 12000,
+    "valid": 4000,
+    "violation_signatures": {
+      "energy": 435,
+      "energy+time": 15,
+      "geofence": 421,
+      "geofence+energy": 105,
+      "geofence+energy+time": 3,
+      "time": 2
+    }
+  },
+  "examples": {
+    "demo": {
+      "battery_health": 0.92,
+      "compass_bias": -10.0,
+      "dominant_requirement": "geofence",
+      "dropout_duration": 30.0,
+      "dropout_start": 50.0,
+      "fail": true,
+      "gps_noise": 3.0,
+      "gust_amp": 3.5,
+      "hold_time": 10.5,
+      "margin": -0.1588234660359194,
+      "max_xte": 57.94117330179597,
+      "payload": 0.7,
+      "reserve": 0.1188043478260783,
+      "time": 201.0,
+      "violated_requirements": [
+        "geofence",
+        "energy"
+      ],
+      "wind_dir": 100.0,
+      "wind_speed": 7.8
+    },
+    "nominal": {
+      "battery_health": 1.0,
+      "compass_bias": 0.0,
+      "dominant_requirement": null,
+      "dropout_duration": 0.0,
+      "dropout_start": 0.0,
+      "fail": false,
+      "gps_noise": 0.0,
+      "gust_amp": 0.0,
+      "hold_time": 0.0,
+      "margin": 0.4608695652173913,
+      "max_xte": 18.342714689109503,
+      "payload": 0.0,
+      "reserve": 0.5866666666666678,
+      "time": 124.0,
+      "violated_requirements": [],
+      "wind_dir": 0.0,
+      "wind_speed": 0.0
+    }
+  },
+  "ga_search": [
+    {
+      "found_per_run": [
+        534,
+        455,
+        533,
+        471,
+        522
+      ],
+      "generations": 50,
+      "mean": 503.0,
+      "mutation_scale": 0.5,
+      "population": 20,
+      "reused_main_runs": false,
+      "simulator_evaluations_per_run": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "spread": 0.12976135263505909,
+      "std": 33.31666249791537,
+      "surrogate_evaluations_per_run": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "found_per_run": [
+        736,
+        682,
+        705,
+        729,
+        765
+      ],
+      "generations": 50,
+      "mean": 723.4,
+      "mutation_scale": 1.0,
+      "population": 20,
+      "reused_main_runs": false,
+      "simulator_evaluations_per_run": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "spread": 0.13596727544776135,
+      "std": 28.189359694750074,
+      "surrogate_evaluations_per_run": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "found_per_run": [
+        883,
+        840,
+        869,
+        813,
+        823
+      ],
+      "generations": 50,
+      "mean": 845.6,
+      "mutation_scale": 3.0,
+      "population": 20,
+      "reused_main_runs": false,
+      "simulator_evaluations_per_run": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "spread": 0.18606779076950897,
+      "std": 26.650328328183875,
+      "surrogate_evaluations_per_run": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "found_per_run": [
+        709,
+        639,
+        674,
+        604,
+        676
+      ],
+      "generations": 20,
+      "mean": 660.4,
+      "mutation_scale": 0.5,
+      "population": 50,
+      "reused_main_runs": false,
+      "simulator_evaluations_per_run": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "spread": 0.18103589785044566,
+      "std": 35.8586112391431,
+      "surrogate_evaluations_per_run": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "found_per_run": [
+        765,
+        705,
+        726,
+        712,
+        768
+      ],
+      "generations": 20,
+      "mean": 735.2,
+      "mutation_scale": 1.0,
+      "population": 50,
+      "reused_main_runs": true,
+      "simulator_evaluations_per_run": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "spread": 0.18206239577005917,
+      "std": 26.452977148139677,
+      "surrogate_evaluations_per_run": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "found_per_run": [
+        792,
+        759,
+        742,
+        726,
+        755
+      ],
+      "generations": 20,
+      "mean": 754.8,
+      "mutation_scale": 3.0,
+      "population": 50,
+      "reused_main_runs": false,
+      "simulator_evaluations_per_run": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "spread": 0.2046285353596428,
+      "std": 21.88515478583599,
+      "surrogate_evaluations_per_run": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "found_per_run": [
+        630,
+        581,
+        540,
+        579,
+        659
+      ],
+      "generations": 10,
+      "mean": 597.8,
+      "mutation_scale": 0.5,
+      "population": 100,
+      "reused_main_runs": false,
+      "simulator_evaluations_per_run": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "spread": 0.23057561537908292,
+      "std": 41.85403206382869,
+      "surrogate_evaluations_per_run": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "found_per_run": [
+        658,
+        620,
+        566,
+        577,
+        631
+      ],
+      "generations": 10,
+      "mean": 610.4,
+      "mutation_scale": 1.0,
+      "population": 100,
+      "reused_main_runs": false,
+      "simulator_evaluations_per_run": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "spread": 0.2399811683200575,
+      "std": 34.261348484845136,
+      "surrogate_evaluations_per_run": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "found_per_run": [
+        660,
+        602,
+        563,
+        578,
+        607
+      ],
+      "generations": 10,
+      "mean": 602.0,
+      "mutation_scale": 3.0,
+      "population": 100,
+      "reused_main_runs": false,
+      "simulator_evaluations_per_run": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "spread": 0.24564743179856938,
+      "std": 33.12400941915094,
+      "surrogate_evaluations_per_run": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "hunt": {
+    "GA on the neural network": {
+      "behavior_bins": {
+        "base": {
+          "counts_per_run": [
+            3,
+            3,
+            1,
+            1,
+            1
+          ],
+          "mean": 1.8,
+          "std": 0.9797958971132713,
+          "widths": [
+            10.0,
+            0.05,
+            10.0,
+            5.0
+          ]
+        },
+        "double": {
+          "counts_per_run": [
+            3,
+            3,
+            1,
+            1,
+            1
+          ],
+          "mean": 1.8,
+          "std": 0.9797958971132713,
+          "widths": [
+            20.0,
+            0.1,
+            20.0,
+            10.0
+          ]
+        },
+        "half": {
+          "counts_per_run": [
+            3,
+            3,
+            1,
+            1,
+            2
+          ],
+          "mean": 2.0,
+          "std": 0.8944271909999159,
+          "widths": [
+            5.0,
+            0.025,
+            5.0,
+            2.5
+          ]
+        }
+      },
+      "by_dominant_requirement": {
+        "energy": 5000,
+        "geofence": 0,
+        "time": 0
+      },
+      "by_requirement": {
+        "energy": 5000,
+        "geofence": 1004,
+        "time": 0
+      },
+      "found_per_run": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "mean": 1000.0,
+      "per_run": [
+        {
+          "behavior_bins": {
+            "base": 3,
+            "double": 3,
+            "half": 3
+          },
+          "by_dominant_requirement": {
+            "energy": 1000,
+            "geofence": 0,
+            "time": 0
+          },
+          "by_requirement": {
+            "energy": 1000,
+            "geofence": 4,
+            "time": 0
+          },
+          "found": 1000,
+          "raw_failures": 1000,
+          "seed": 1,
+          "signature_count": 2,
+          "simulator_calls": 1,
+          "simulator_evaluations": 1000,
+          "spread": 0.008047553251776769,
+          "surrogate_evaluations": 6000,
+          "unique_inputs": 1000,
+          "violation_signatures": {
+            "energy": 996,
+            "geofence+energy": 4
+          }
+        },
+        {
+          "behavior_bins": {
+            "base": 3,
+            "double": 3,
+            "half": 3
+          },
+          "by_dominant_requirement": {
+            "energy": 1000,
+            "geofence": 0,
+            "time": 0
+          },
+          "by_requirement": {
+            "energy": 1000,
+            "geofence": 0,
+            "time": 0
+          },
+          "found": 1000,
+          "raw_failures": 1000,
+          "seed": 2,
+          "signature_count": 1,
+          "simulator_calls": 1,
+          "simulator_evaluations": 1000,
+          "spread": 0.012088991945034341,
+          "surrogate_evaluations": 6000,
+          "unique_inputs": 1000,
+          "violation_signatures": {
+            "energy": 1000
+          }
+        },
+        {
+          "behavior_bins": {
+            "base": 1,
+            "double": 1,
+            "half": 1
+          },
+          "by_dominant_requirement": {
+            "energy": 1000,
+            "geofence": 0,
+            "time": 0
+          },
+          "by_requirement": {
+            "energy": 1000,
+            "geofence": 0,
+            "time": 0
+          },
+          "found": 1000,
+          "raw_failures": 1000,
+          "seed": 3,
+          "signature_count": 1,
+          "simulator_calls": 1,
+          "simulator_evaluations": 1000,
+          "spread": 0.006742668619496122,
+          "surrogate_evaluations": 6000,
+          "unique_inputs": 1000,
+          "violation_signatures": {
+            "energy": 1000
+          }
+        },
+        {
+          "behavior_bins": {
+            "base": 1,
+            "double": 1,
+            "half": 1
+          },
+          "by_dominant_requirement": {
+            "energy": 1000,
+            "geofence": 0,
+            "time": 0
+          },
+          "by_requirement": {
+            "energy": 1000,
+            "geofence": 0,
+            "time": 0
+          },
+          "found": 1000,
+          "raw_failures": 1000,
+          "seed": 4,
+          "signature_count": 1,
+          "simulator_calls": 1,
+          "simulator_evaluations": 1000,
+          "spread": 0.008153813767517533,
+          "surrogate_evaluations": 6000,
+          "unique_inputs": 1000,
+          "violation_signatures": {
+            "energy": 1000
+          }
+        },
+        {
+          "behavior_bins": {
+            "base": 1,
+            "double": 1,
+            "half": 2
+          },
+          "by_dominant_requirement": {
+            "energy": 1000,
+            "geofence": 0,
+            "time": 0
+          },
+          "by_requirement": {
+            "energy": 1000,
+            "geofence": 1000,
+            "time": 0
+          },
+          "found": 1000,
+          "raw_failures": 1000,
+          "seed": 5,
+          "signature_count": 1,
+          "simulator_calls": 1,
+          "simulator_evaluations": 1000,
+          "spread": 0.007886633594197636,
+          "surrogate_evaluations": 6000,
+          "unique_inputs": 1000,
+          "violation_signatures": {
+            "geofence+energy": 1000
+          }
+        }
+      ],
+      "raw_failures_per_run": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "signatures_per_run": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "simulator_calls_per_run": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "simulator_evaluations_per_run": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "spread": 0.00858393223560448,
+      "spread_per_run": [
+        0.008047553251776769,
+        0.012088991945034341,
+        0.006742668619496122,
+        0.008153813767517533,
+        0.007886633594197636
+      ],
+      "std": 0.0,
+      "surrogate_evaluations_per_run": [
+        6000,
+        6000,
+        6000,
+        6000,
+        6000
+      ],
+      "unique_inputs_per_run": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "violation_signatures": {
+        "energy": 3996,
+        "geofence+energy": 1004
+      }
+    },
+    "GA on the simulator": {
+      "behavior_bins": {
+        "base": {
+          "counts_per_run": [
+            67,
+            147,
+            159,
+            175,
+            162
+          ],
+          "mean": 142.0,
+          "std": 38.54348193923325,
+          "widths": [
+            10.0,
+            0.05,
+            10.0,
+            5.0
+          ]
+        },
+        "double": {
+          "counts_per_run": [
+            39,
+            88,
+            90,
+            90,
+            82
+          ],
+          "mean": 77.8,
+          "std": 19.620397549489155,
+          "widths": [
+            20.0,
+            0.1,
+            20.0,
+            10.0
+          ]
+        },
+        "half": {
+          "counts_per_run": [
+            157,
+            264,
+            329,
+            335,
+            308
+          ],
+          "mean": 278.6,
+          "std": 65.70418555921684,
+          "widths": [
+            5.0,
+            0.025,
+            5.0,
+            2.5
+          ]
+        }
+      },
+      "by_dominant_requirement": {
+        "energy": 2112,
+        "geofence": 1563,
+        "time": 1
+      },
+      "by_requirement": {
+        "energy": 2974,
+        "geofence": 2323,
+        "time": 1485
+      },
+      "found_per_run": [
+        765,
+        705,
+        726,
+        712,
+        768
+      ],
+      "mean": 735.2,
+      "per_run": [
+        {
+          "behavior_bins": {
+            "base": 67,
+            "double": 39,
+            "half": 157
+          },
+          "by_dominant_requirement": {
+            "energy": 32,
+            "geofence": 733,
+            "time": 0
+          },
+          "by_requirement": {
+            "energy": 390,
+            "geofence": 737,
+            "time": 10
+          },
+          "found": 765,
+          "raw_failures": 862,
+          "seed": 1,
+          "signature_count": 6,
+          "simulator_calls": 20,
+          "simulator_evaluations": 1000,
+          "spread": 0.19174438937889965,
+          "surrogate_evaluations": 0,
+          "unique_inputs": 898,
+          "violation_signatures": {
+            "energy": 26,
+            "energy+time": 2,
+            "geofence": 371,
+            "geofence+energy": 358,
+            "geofence+energy+time": 4,
+            "geofence+time": 4
+          }
+        },
+        {
+          "behavior_bins": {
+            "base": 147,
+            "double": 88,
+            "half": 264
+          },
+          "by_dominant_requirement": {
+            "energy": 676,
+            "geofence": 29,
+            "time": 0
+          },
+          "by_requirement": {
+            "energy": 684,
+            "geofence": 331,
+            "time": 521
+          },
+          "found": 705,
+          "raw_failures": 807,
+          "seed": 2,
+          "signature_count": 5,
+          "simulator_calls": 20,
+          "simulator_evaluations": 1000,
+          "spread": 0.1392746772403726,
+          "surrogate_evaluations": 0,
+          "unique_inputs": 886,
+          "violation_signatures": {
+            "energy": 137,
+            "energy+time": 237,
+            "geofence": 21,
+            "geofence+energy": 26,
+            "geofence+energy+time": 284
+          }
+        },
+        {
+          "behavior_bins": {
+            "base": 159,
+            "double": 90,
+            "half": 329
+          },
+          "by_dominant_requirement": {
+            "energy": 125,
+            "geofence": 600,
+            "time": 1
+          },
+          "by_requirement": {
+            "energy": 496,
+            "geofence": 621,
+            "time": 67
+          },
+          "found": 726,
+          "raw_failures": 802,
+          "seed": 3,
+          "signature_count": 6,
+          "simulator_calls": 20,
+          "simulator_evaluations": 1000,
+          "spread": 0.21088047736899707,
+          "surrogate_evaluations": 0,
+          "unique_inputs": 920,
+          "violation_signatures": {
+            "energy": 54,
+            "energy+time": 51,
+            "geofence": 229,
+            "geofence+energy": 376,
+            "geofence+energy+time": 15,
+            "geofence+time": 1
+          }
+        },
+        {
+          "behavior_bins": {
+            "base": 175,
+            "double": 90,
+            "half": 335
+          },
+          "by_dominant_requirement": {
+            "energy": 622,
+            "geofence": 90,
+            "time": 0
+          },
+          "by_requirement": {
+            "energy": 664,
+            "geofence": 249,
+            "time": 420
+          },
+          "found": 712,
+          "raw_failures": 801,
+          "seed": 4,
+          "signature_count": 5,
+          "simulator_calls": 20,
+          "simulator_evaluations": 1000,
+          "spread": 0.18213491934870985,
+          "surrogate_evaluations": 0,
+          "unique_inputs": 908,
+          "violation_signatures": {
+            "energy": 164,
+            "energy+time": 299,
+            "geofence": 48,
+            "geofence+energy": 80,
+            "geofence+energy+time": 121
+          }
+        },
+        {
+          "behavior_bins": {
+            "base": 162,
+            "double": 82,
+            "half": 308
+          },
+          "by_dominant_requirement": {
+            "energy": 657,
+            "geofence": 111,
+            "time": 0
+          },
+          "by_requirement": {
+            "energy": 740,
+            "geofence": 385,
+            "time": 467
+          },
+          "found": 768,
+          "raw_failures": 848,
+          "seed": 5,
+          "signature_count": 5,
+          "simulator_calls": 20,
+          "simulator_evaluations": 1000,
+          "spread": 0.1862775155133166,
+          "surrogate_evaluations": 0,
+          "unique_inputs": 912,
+          "violation_signatures": {
+            "energy": 145,
+            "energy+time": 238,
+            "geofence": 28,
+            "geofence+energy": 128,
+            "geofence+energy+time": 229
+          }
+        }
+      ],
+      "raw_failures_per_run": [
+        862,
+        807,
+        802,
+        801,
+        848
+      ],
+      "signatures_per_run": [
+        6,
+        5,
+        6,
+        5,
+        5
+      ],
+      "simulator_calls_per_run": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "simulator_evaluations_per_run": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "spread": 0.18206239577005917,
+      "spread_per_run": [
+        0.19174438937889965,
+        0.1392746772403726,
+        0.21088047736899707,
+        0.18213491934870985,
+        0.1862775155133166
+      ],
+      "std": 26.452977148139677,
+      "surrogate_evaluations_per_run": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unique_inputs_per_run": [
+        898,
+        886,
+        920,
+        908,
+        912
+      ],
+      "violation_signatures": {
+        "energy": 526,
+        "energy+time": 827,
+        "geofence": 697,
+        "geofence+energy": 968,
+        "geofence+energy+time": 653,
+        "geofence+time": 5
+      }
+    },
+    "Random search": {
+      "behavior_bins": {
+        "base": {
+          "counts_per_run": [
+            35,
+            32,
+            41,
+            41,
+            35
+          ],
+          "mean": 36.8,
+          "std": 3.6000000000000005,
+          "widths": [
+            10.0,
+            0.05,
+            10.0,
+            5.0
+          ]
+        },
+        "double": {
+          "counts_per_run": [
+            26,
+            23,
+            26,
+            29,
+            23
+          ],
+          "mean": 25.4,
+          "std": 2.244994432064365,
+          "widths": [
+            20.0,
+            0.1,
+            20.0,
+            10.0
+          ]
+        },
+        "half": {
+          "counts_per_run": [
+            40,
+            41,
+            50,
+            53,
+            45
+          ],
+          "mean": 45.8,
+          "std": 5.035871324805669,
+          "widths": [
+            5.0,
+            0.025,
+            5.0,
+            2.5
+          ]
+        }
+      },
+      "by_dominant_requirement": {
+        "energy": 114,
+        "geofence": 130,
+        "time": 0
+      },
+      "by_requirement": {
+        "energy": 131,
+        "geofence": 138,
+        "time": 2
+      },
+      "found_per_run": [
+        43,
+        41,
+        57,
+        54,
+        49
+      ],
+      "mean": 48.8,
+      "per_run": [
+        {
+          "behavior_bins": {
+            "base": 35,
+            "double": 26,
+            "half": 40
+          },
+          "by_dominant_requirement": {
+            "energy": 20,
+            "geofence": 23,
+            "time": 0
+          },
+          "by_requirement": {
+            "energy": 28,
+            "geofence": 23,
+            "time": 0
+          },
+          "found": 43,
+          "raw_failures": 43,
+          "seed": 1,
+          "signature_count": 3,
+          "simulator_calls": 1,
+          "simulator_evaluations": 1000,
+          "spread": 0.25164105010652815,
+          "surrogate_evaluations": 0,
+          "unique_inputs": 1000,
+          "violation_signatures": {
+            "energy": 20,
+            "geofence": 15,
+            "geofence+energy": 8
+          }
+        },
+        {
+          "behavior_bins": {
+            "base": 32,
+            "double": 23,
+            "half": 41
+          },
+          "by_dominant_requirement": {
+            "energy": 24,
+            "geofence": 17,
+            "time": 0
+          },
+          "by_requirement": {
+            "energy": 25,
+            "geofence": 19,
+            "time": 0
+          },
+          "found": 41,
+          "raw_failures": 41,
+          "seed": 2,
+          "signature_count": 3,
+          "simulator_calls": 1,
+          "simulator_evaluations": 1000,
+          "spread": 0.2678329280715223,
+          "surrogate_evaluations": 0,
+          "unique_inputs": 1000,
+          "violation_signatures": {
+            "energy": 22,
+            "geofence": 16,
+            "geofence+energy": 3
+          }
+        },
+        {
+          "behavior_bins": {
+            "base": 41,
+            "double": 26,
+            "half": 50
+          },
+          "by_dominant_requirement": {
+            "energy": 22,
+            "geofence": 35,
+            "time": 0
+          },
+          "by_requirement": {
+            "energy": 27,
+            "geofence": 35,
+            "time": 1
+          },
+          "found": 57,
+          "raw_failures": 57,
+          "seed": 3,
+          "signature_count": 4,
+          "simulator_calls": 1,
+          "simulator_evaluations": 1000,
+          "spread": 0.26225041301819413,
+          "surrogate_evaluations": 0,
+          "unique_inputs": 1000,
+          "violation_signatures": {
+            "energy": 21,
+            "energy+time": 1,
+            "geofence": 30,
+            "geofence+energy": 5
+          }
+        },
+        {
+          "behavior_bins": {
+            "base": 41,
+            "double": 29,
+            "half": 53
+          },
+          "by_dominant_requirement": {
+            "energy": 26,
+            "geofence": 28,
+            "time": 0
+          },
+          "by_requirement": {
+            "energy": 28,
+            "geofence": 30,
+            "time": 1
+          },
+          "found": 54,
+          "raw_failures": 54,
+          "seed": 4,
+          "signature_count": 4,
+          "simulator_calls": 1,
+          "simulator_evaluations": 1000,
+          "spread": 0.26826175878602954,
+          "surrogate_evaluations": 0,
+          "unique_inputs": 1000,
+          "violation_signatures": {
+            "energy": 23,
+            "energy+time": 1,
+            "geofence": 26,
+            "geofence+energy": 4
+          }
+        },
+        {
+          "behavior_bins": {
+            "base": 35,
+            "double": 23,
+            "half": 45
+          },
+          "by_dominant_requirement": {
+            "energy": 22,
+            "geofence": 27,
+            "time": 0
+          },
+          "by_requirement": {
+            "energy": 23,
+            "geofence": 31,
+            "time": 0
+          },
+          "found": 49,
+          "raw_failures": 49,
+          "seed": 5,
+          "signature_count": 3,
+          "simulator_calls": 1,
+          "simulator_evaluations": 1000,
+          "spread": 0.28208927421530494,
+          "surrogate_evaluations": 0,
+          "unique_inputs": 1000,
+          "violation_signatures": {
+            "energy": 18,
+            "geofence": 26,
+            "geofence+energy": 5
+          }
+        }
+      ],
+      "raw_failures_per_run": [
+        43,
+        41,
+        57,
+        54,
+        49
+      ],
+      "signatures_per_run": [
+        3,
+        3,
+        4,
+        4,
+        3
+      ],
+      "simulator_calls_per_run": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "simulator_evaluations_per_run": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "spread": 0.2664150848395158,
+      "spread_per_run": [
+        0.25164105010652815,
+        0.2678329280715223,
+        0.26225041301819413,
+        0.26826175878602954,
+        0.28208927421530494
+      ],
+      "std": 6.144916598294887,
+      "surrogate_evaluations_per_run": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unique_inputs_per_run": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "violation_signatures": {
+        "energy": 104,
+        "energy+time": 2,
+        "geofence": 113,
+        "geofence+energy": 25
+      }
+    },
+    "budget": 1000,
+    "runs": 5,
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "live_demo": {
+    "hunters": {
+      "GA on the simulator": {
+        "behavior_bins": {
+          "base": 158,
+          "double": 76,
+          "half": 304
+        },
+        "by_dominant_requirement": {
+          "energy": 531,
+          "geofence": 193,
+          "time": 0
+        },
+        "by_requirement": {
+          "energy": 645,
+          "geofence": 468,
+          "time": 233
+        },
+        "found": 724,
+        "raw_failures": 789,
+        "seed": 2026,
+        "signature_count": 5,
+        "simulator_calls": 20,
+        "simulator_evaluations": 1000,
+        "spread": 0.17027709893681398,
+        "surrogate_evaluations": 0,
+        "unique_inputs": 921,
+        "violation_signatures": {
+          "energy": 203,
+          "energy+time": 53,
+          "geofence": 79,
+          "geofence+energy": 209,
+          "geofence+energy+time": 180
+        }
+      },
+      "Random search": {
+        "behavior_bins": {
+          "base": 47,
+          "double": 37,
+          "half": 55
+        },
+        "by_dominant_requirement": {
+          "energy": 38,
+          "geofence": 21,
+          "time": 0
+        },
+        "by_requirement": {
+          "energy": 42,
+          "geofence": 27,
+          "time": 0
+        },
+        "found": 59,
+        "raw_failures": 59,
+        "seed": 2026,
+        "signature_count": 3,
+        "simulator_calls": 1,
+        "simulator_evaluations": 1000,
+        "spread": 0.26677134674155467,
+        "surrogate_evaluations": 0,
+        "unique_inputs": 1000,
+        "violation_signatures": {
+          "energy": 32,
+          "geofence": 17,
+          "geofence+energy": 10
+        }
+      }
+    },
+    "predicted_failure_probability": 0.9792440175562751,
+    "scenario": {
+      "battery_health": 0.92,
+      "compass_bias": -10.0,
+      "dominant_requirement": "geofence",
+      "dropout_duration": 30.0,
+      "dropout_start": 50.0,
+      "fail": true,
+      "gps_noise": 3.0,
+      "gust_amp": 3.5,
+      "hold_time": 10.5,
+      "margin": -0.1588234660359194,
+      "max_xte": 57.94117330179597,
+      "payload": 0.7,
+      "reserve": 0.1188043478260783,
+      "time": 201.0,
+      "violated_requirements": [
+        "geofence",
+        "energy"
+      ],
+      "wind_dir": 100.0,
+      "wind_speed": 7.8
+    },
+    "seed": 2026
+  },
+  "models": {
+    "decision_threshold": 0.5,
+    "logistic_regression": {
+      "test": {
+        "average_precision": 0.6412977177664749,
+        "f1": 0.5333333333333333,
+        "precision": 0.7692307692307693,
+        "recall": 0.40816326530612246,
+        "roc_auc": 0.9584003948582588
+      },
+      "valid": {
+        "average_precision": 0.5314705098988466,
+        "f1": 0.4053156146179402,
+        "precision": 0.580952380952381,
+        "recall": 0.3112244897959184,
+        "roc_auc": 0.9532353162085023
+      }
+    },
+    "mlp_confusion_matrix": [
+      [
+        3783,
+        21
+      ],
+      [
+        92,
+        104
+      ]
+    ],
+    "mlp_search": [
+      {
+        "alpha": 0.0001,
+        "average_precision": 0.4714745676097849,
+        "epochs": 35,
+        "f1": 0.32061068702290074,
+        "hidden": [
+          32
+        ],
+        "learning_rate": 0.001,
+        "precision": 0.6363636363636364,
+        "recall": 0.21428571428571427,
+        "roc_auc": 0.9419609326380395
+      },
+      {
+        "alpha": 0.0001,
+        "average_precision": 0.6393611240876852,
+        "epochs": 66,
+        "f1": 0.5739130434782609,
+        "hidden": [
+          32
+        ],
+        "learning_rate": 0.01,
+        "precision": 0.6644295302013423,
+        "recall": 0.5051020408163265,
+        "roc_auc": 0.9685065666645207
+      },
+      {
+        "alpha": 0.01,
+        "average_precision": 0.5630277439898697,
+        "epochs": 67,
+        "f1": 0.47096774193548385,
+        "hidden": [
+          32
+        ],
+        "learning_rate": 0.001,
+        "precision": 0.6403508771929824,
+        "recall": 0.37244897959183676,
+        "roc_auc": 0.9540454194296016
+      },
+      {
+        "alpha": 0.01,
+        "average_precision": 0.6185032558788447,
+        "epochs": 41,
+        "f1": 0.5406976744186046,
+        "hidden": [
+          32
+        ],
+        "learning_rate": 0.01,
+        "precision": 0.6283783783783784,
+        "recall": 0.4744897959183674,
+        "roc_auc": 0.9642830318247173
+      },
+      {
+        "alpha": 0.0001,
+        "average_precision": 0.6199291153062039,
+        "epochs": 36,
+        "f1": 0.5299684542586751,
+        "hidden": [
+          64,
+          64
+        ],
+        "learning_rate": 0.001,
+        "precision": 0.6942148760330579,
+        "recall": 0.42857142857142855,
+        "roc_auc": 0.9631604218974655
+      },
+      {
+        "alpha": 0.0001,
+        "average_precision": 0.6336167103583037,
+        "epochs": 32,
+        "f1": 0.5217391304347826,
+        "hidden": [
+          64,
+          64
+        ],
+        "learning_rate": 0.01,
+        "precision": 0.6666666666666666,
+        "recall": 0.42857142857142855,
+        "roc_auc": 0.965817399515011
+      },
+      {
+        "alpha": 0.01,
+        "average_precision": 0.5934033885976913,
+        "epochs": 29,
+        "f1": 0.5,
+        "hidden": [
+          64,
+          64
+        ],
+        "learning_rate": 0.001,
+        "precision": 0.7211538461538461,
+        "recall": 0.3826530612244898,
+        "roc_auc": 0.9574642159703
+      },
+      {
+        "alpha": 0.01,
+        "average_precision": 0.6858353868748965,
+        "epochs": 53,
+        "f1": 0.5749235474006116,
+        "hidden": [
+          64,
+          64
+        ],
+        "learning_rate": 0.01,
+        "precision": 0.7175572519083969,
+        "recall": 0.47959183673469385,
+        "roc_auc": 0.9715390888216486
+      },
+      {
+        "alpha": 0.0001,
+        "average_precision": 0.5949174722937534,
+        "epochs": 26,
+        "f1": 0.5337423312883436,
+        "hidden": [
+          128,
+          64,
+          32
+        ],
+        "learning_rate": 0.001,
+        "precision": 0.6692307692307692,
+        "recall": 0.44387755102040816,
+        "roc_auc": 0.9607502306916458
+      },
+      {
+        "alpha": 0.0001,
+        "average_precision": 0.6259065920835989,
+        "epochs": 31,
+        "f1": 0.5636856368563685,
+        "hidden": [
+          128,
+          64,
+          32
+        ],
+        "learning_rate": 0.01,
+        "precision": 0.6011560693641619,
+        "recall": 0.5306122448979592,
+        "roc_auc": 0.9680988325929741
+      },
+      {
+        "alpha": 0.01,
+        "average_precision": 0.5974300572712683,
+        "epochs": 26,
+        "f1": 0.5317220543806647,
+        "hidden": [
+          128,
+          64,
+          32
+        ],
+        "learning_rate": 0.001,
+        "precision": 0.6518518518518519,
+        "recall": 0.4489795918367347,
+        "roc_auc": 0.9612384385931028
+      },
+      {
+        "alpha": 0.01,
+        "average_precision": 0.6610153038799409,
+        "epochs": 37,
+        "f1": 0.5965909090909091,
+        "hidden": [
+          128,
+          64,
+          32
+        ],
+        "learning_rate": 0.01,
+        "precision": 0.6730769230769231,
+        "recall": 0.5357142857142857,
+        "roc_auc": 0.9709087104873496
+      }
+    ],
+    "mlp_selected": {
+      "alpha": 0.01,
+      "average_precision": 0.6858353868748965,
+      "epochs": 53,
+      "f1": 0.5749235474006116,
+      "hidden": [
+        64,
+        64
+      ],
+      "learning_rate": 0.01,
+      "precision": 0.7175572519083969,
+      "recall": 0.47959183673469385,
+      "roc_auc": 0.9715390888216486
+    },
+    "mlp_test": {
+      "average_precision": 0.7883574129444233,
+      "f1": 0.6479750778816199,
+      "precision": 0.832,
+      "recall": 0.5306122448979592,
+      "roc_auc": 0.9836839309856436
+    },
+    "selection_metric": "validation average_precision",
+    "test_negative_count": 3804,
+    "test_positive_count": 196,
+    "test_reporting_passes": 1
+  },
+  "schema_version": 2,
+  "verification": {
+    "all_hunter_budgets_exact": true,
+    "core_sha256": "2876e08c34860d4b2aec04d24123d54490d432d6f878d211b70b78613fe7dec1",
+    "dominant_counts_sum_to_failures": true,
+    "independent_requirement_counts_may_overlap": true,
+    "test_reporting_passes": 1,
+    "train_valid_test_disjoint": true,
+    "worst_replay_matches_cached_output": true,
+    "worst_scope": "all five main direct-GA runs; 5000 cached evaluations"
+  },
+  "worst_scenario": {
+    "battery_health": 0.85260009765625,
+    "compass_bias": -8.056640625,
+    "dominant_requirement": "energy",
+    "dropout_duration": 56.7919921875,
+    "dropout_start": 74.74365234375,
+    "evaluation_index": 966,
+    "fail": true,
+    "gps_noise": 2.1943359375,
+    "gust_amp": 3.4697265625,
+    "hold_time": 54.5,
+    "margin": -0.5484907617567606,
+    "max_xte": 50.9831179885814,
+    "payload": 0.99951171875,
+    "predicted_failure_probability": 0.9997948326353895,
+    "reserve": -0.3162171474932465,
+    "seed": 4,
+    "time": 259.0,
+    "violated_requirements": [
+      "geofence",
+      "energy",
+      "time"
+    ],
+    "wind_dir": 333.6328125,
+    "wind_speed": 7.9453125
+  }
+}
